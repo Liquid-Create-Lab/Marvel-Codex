@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARVEL | Multiverse Codex v2.0 — S.H.I.E.L.D. &amp; T.V.A. Archive</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="marvel-topbar">
+    <div class="topbar-inner">
+      <div class="nav-side-info">
+        <span class="clearance-badge">LEVEL 10 CLEARANCE</span>
+        <span class="archive-id">S.H.I.E.L.D. / T.V.A. DATABASE</span>
+      </div>
+
+      <a href="#top" class="marvel-logo-box" id="resetHome">MARVEL</a>
+
+      <div class="nav-side-controls">
+        <button type="button" class="top-btn" id="watchlistBtn">Saved (<span id="savedCount">0</span>)</button>
+        <button type="button" class="top-btn" id="versusBtn">Versus Arena</button>
+        <button type="button" class="top-btn" id="quizBtn">Lore Quiz</button>
+        <button type="button" class="top-btn" id="updatesBtn">Update Log (v2.0)</button>
+        <button type="button" class="top-btn red-accent" id="timelineBtn">Full Timeline</button>
+      </div>
+    </div>
+
+    <nav class="marvel-nav" id="catNav">
+      <button type="button" class="nav-link active" data-filter="ALL">ALL ARCHIVES</button>
+      <button type="button" class="nav-link" data-filter="HEROES">HEROES &amp; AVENGERS</button>
+      <button type="button" class="nav-link" data-filter="VILLAINS">OMEGA THREATS</button>
+      <button type="button" class="nav-link" data-filter="SECRET_WARS">SECRET WARS</button>
+      <button type="button" class="nav-link" data-filter="ARTIFACTS">COSMIC RELICS &amp; STONES</button>
+      <button type="button" class="nav-link" data-filter="REALITIES">REALITIES &amp; BATTLEWORLD</button>
+    </nav>
+  </header>
+
+  <section class="hero-showcase">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="slash-accent">//</span> MULTIVERSE SAGA ARCHIVE &bull; PHASE VI CONVERGENCE
+      </div>
+      <h1>THE MULTIVERSE CODEX</h1>
+      <p>Complete S.H.I.E.L.D. &amp; T.V.A. database covering Earth-616 defenders, Secret Wars Battleworld domains, official 6-stat Marvel Power Grids, Infinity Stones, and the full MCU timeline.</p>
+
+      <div class="search-box">
+        <input type="text" id="codexSearch" placeholder="SEARCH CHARACTER, REALITY (EARTH-616, BATTLEWORLD), OR ARTIFACT..." autocomplete="off" />
+        <button type="button" id="clearSearchBtn">CLEAR</button>
+      </div>
+
+      <div class="ticker-row">
+        <div class="doomsday-ticker">
+          <span class="ticker-label">AVENGERS: DOOMSDAY //</span>
+          <span class="ticker-clock" id="countdownDoomsday">LOADING...</span>
+        </div>
+        <div class="doomsday-ticker">
+          <span class="ticker-label">AVENGERS: SECRET WARS //</span>
+          <span class="ticker-clock" id="countdownSecretWars">LOADING...</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="universe-bar">
+    <div class="universe-inner">
+      <span class="uni-title">REALITY DESIGNATION:</span>
+      <div class="uni-pills" id="universeFilter">
+        <button type="button" class="uni-chip active" data-uni="ALL">ALL REALITIES</button>
+        <button type="button" class="uni-chip" data-uni="Earth-616">EARTH-616</button>
+        <button type="button" class="uni-chip" data-uni="Battleworld">BATTLEWORLD</button>
+        <button type="button" class="uni-chip" data-uni="Earth-828">EARTH-828 (F4)</button>
+        <button type="button" class="uni-chip" data-uni="Earth-838">EARTH-838</button>
+        <button type="button" class="uni-chip" data-uni="Earth-10005">EARTH-10005 (X-MEN)</button>
+        <button type="button" class="uni-chip" data-uni="TVA / Void">TVA / THE VOID</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="codex-main">
+    <div class="section-header">
+      <div class="title-stack">
+        <span class="red-rule"></span>
+        <h2 id="gridTitle">CLASSIFIED ARCHIVE FILES (19)</h2>
+      </div>
+      <div class="sort-wrap">
+        <label for="threatSort">SORT BY:</label>
+        <select id="threatSort">
+          <option value="featured">MARVEL FEATURED</option>
+          <option value="power">POWER RATING (HIGH-LOW)</option>
+          <option value="alpha">ALPHABETICAL (A-Z)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="codex-grid" id="codexGrid"></div>
+  </main>
+
+  <div class="dossier-backdrop" id="dossierModal">
+    <article class="dossier-panel">
+      <div class="dossier-top">
+        <span id="dossierCode">FILE // 001</span>
+        <button type="button" id="closeDossierBtn" class="close-dossier">&times;</button>
+      </div>
+      <div class="dossier-body" id="dossierContent"></div>
+    </article>
+  </div>
+
+  <!-- Floating S.H.I.E.L.D. / T.V.A. Tactical AI Assistant -->
+  <button type="button" class="ai-fab" id="openAiBtn">
+    <span class="ai-dot"></span> T.V.A. AI ASSIST
+  </button>
+
+  <aside class="ai-drawer" id="aiDrawer" aria-label="Marvel Codex AI Assistant">
+    <div class="ai-head">
+      <div>
+        <strong>T.V.A. / S.H.I.E.L.D. AI</strong>
+        <div class="ai-endorse">Endorsed by <a href="liquid-create-lab.github.io/Liquid-AI/" target="_blank" rel="noopener">Liquid AI</a></div>
+      </div>
+      <button type="button" id="closeAiBtn" class="close-dossier">&times;</button>
+    </div>
+
+    <div class="ai-messages" id="aiMessages"></div>
+
+    <div class="ai-chips" id="aiChips">
+      <button type="button" data-q="Who is the strongest character?">Strongest Character</button>
+      <button type="button" data-q="Explain Battleworld">Battleworld</button>
+      <button type="button" data-q="Next Avengers movie">Next Movie</button>
+      <button type="button" data-q="What are the Infinity Stones?">Infinity Stones</button>
+    </div>
+
+    <form class="ai-form" id="aiForm">
+      <input type="text" id="aiInput" placeholder="Ask about any character, timeline, or reality..." autocomplete="off" />
+      <button type="submit">ASK</button>
+    </form>
+  </aside>
+
+  <footer class="marvel-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">M</div>
+      <div class="footer-links">
+        <span>S.H.I.E.L.D. PROTOCOL</span>
+        <span>T.V.A. TEMPORAL INDEX</span>
+        <span>BATTLEWORLD REGISTRY</span>
+        <span>LIQUID CREATE LAB</span>
+      </div>
+      <p class="footer-copy">&copy; 2026 MARVEL MULTIVERSE CODEX v2.0 &bull; ENDORSED BY LIQUID AI</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
